@@ -29,15 +29,20 @@ Check out https://learn.microsoft.com/en-us/azure/devops/extend/get-started to l
 
 ### Developing and Testing
 
+Use Node.js 26 for local development.
+
 ```bash
 # Install node dependencies
-npm install
+npm ci --ignore-scripts
 
 # Compile the source code
 npm run start
 
 # Build the extension
 npm run build
+
+# Run the tests
+npm test -- --runInBand
 ```
 ## About Microsoft DevLabs
 
