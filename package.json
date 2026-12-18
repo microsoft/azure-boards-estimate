@@ -78,11 +78,20 @@
     "sass": "^1.81.0",
     "sass-loader": "^16.0.3",
     "style-loader": "^4.0.0",
-    "tfx-cli": "^0.22.1",
+    "tfx-cli": "^0.24.2",
     "typescript": "^5.6.0",
     "webpack": "^5.102.1",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "overrides": {
+    "glob": "^15.0.3",
+    "renderkid": {
+      "css-select": "^7.0.0"
+    }
   },
   "browserslist": [
     ">0.2%",
