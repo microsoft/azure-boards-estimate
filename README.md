@@ -29,6 +29,8 @@ Check out https://learn.microsoft.com/en-us/azure/devops/extend/get-started to l
 
 ### Developing and Testing
 
+Node.js 24 or later is required.
+
 ```bash
 # Install node dependencies
 npm install

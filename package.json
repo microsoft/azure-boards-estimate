@@ -30,7 +30,8 @@
     "start": "webpack serve --mode development",
     "package-dev": "npm run build && tfx extension create --manifest-globs azure-devops-extension.json --overrides-file ./configs/dev.json --root ./",
     "package-test": "npm run build && tfx extension create --manifest-globs azure-devops-extension.json --overrides-file ./configs/test.json --root ./",
-    "package-release": "npm run build && tfx extension create --manifest-globs azure-devops-extension.json --overrides-file ./configs/release.json --root ./"
+    "package-release": "npm run build && tfx extension create --manifest-globs azure-devops-extension.json --overrides-file ./configs/release.json --root ./",
+    "check:lockfile": "node -e \"const l=require('fs').readFileSync('package-lock.json','utf8'); if(l.includes('registry.npmjs.org')) { console.error('Bad registry in package-lock.json'); process.exit(1); }\""
   },
   "jest": {
     "testEnvironment": "jsdom",
@@ -78,11 +79,20 @@
     "sass": "^1.81.0",
     "sass-loader": "^16.0.3",
     "style-loader": "^4.0.0",
-    "tfx-cli": "^0.22.1",
+    "tfx-cli": "^0.24.2",
     "typescript": "^5.6.0",
     "webpack": "^5.102.1",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "overrides": {
+    "glob": "^15.0.3",
+    "renderkid": {
+      "css-select": "^7.0.0"
+    }
   },
   "browserslist": [
     ">0.2%",
