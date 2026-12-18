@@ -30,7 +30,8 @@
     "start": "webpack serve --mode development",
     "package-dev": "npm run build && tfx extension create --manifest-globs azure-devops-extension.json --overrides-file ./configs/dev.json --root ./",
     "package-test": "npm run build && tfx extension create --manifest-globs azure-devops-extension.json --overrides-file ./configs/test.json --root ./",
-    "package-release": "npm run build && tfx extension create --manifest-globs azure-devops-extension.json --overrides-file ./configs/release.json --root ./"
+    "package-release": "npm run build && tfx extension create --manifest-globs azure-devops-extension.json --overrides-file ./configs/release.json --root ./",
+    "check:lockfile": "node -e \"const l=require('fs').readFileSync('package-lock.json','utf8'); if(l.includes('registry.npmjs.org')) { console.error('Bad registry in package-lock.json'); process.exit(1); }\""
   },
   "jest": {
     "testEnvironment": "jsdom",
